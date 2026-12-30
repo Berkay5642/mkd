@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milli Kültür Derneği (MKD) | Geçmişin Mirasıyla, Geleceğin Bilinciyle</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mkdNavy: '#0F1E3A',
+                        mkdNavyDark: '#091224',
+                        mkdCrimson: '#8B1E24',
+                        mkdGold: '#C5A059',
+                        mkdGoldLight: '#E2C686',
+                        mkdIvory: '#F8F9FA',
+                        mkdCream: '#F2EFE9',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle geometric pattern background */
+        .bg-heritage-pattern {
+            background-color: #0F1E3A;
+            background-image: radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.18) 0%, rgba(15, 30, 58, 0) 65%),
+                              radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px;
+        }
+        
+        /* Accordion smooth transition */
+        .accordion-content {
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-mkdIvory text-slate-800 font-sans antialiased selection:bg-mkdGold selection:text-mkdNavy">
+
+    <!-- 1. Header / Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-mkdNavy/95 backdrop-blur-md border-b border-mkdGold/30 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <!-- Inline SVG Emblem -->
+                    <div class="w-12 h-12 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+                            <circle cx="60" cy="60" r="56" fill="#091224" stroke="#C5A059" stroke-width="3"/>
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="#8B1E24" stroke-width="2" stroke-dasharray="4 3"/>
+                            <!-- Laurels Left & Right -->
+                            <path d="M26 78 C20 62, 24 44, 38 30" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M94 78 C100 62, 96 44, 82 30" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="24" cy="65" r="2.2" fill="#C5A059"/>
+                            <circle cx="26" cy="52" r="2.2" fill="#C5A059"/>
+                            <circle cx="32" cy="40" r="2.2" fill="#C5A059"/>
+                            <circle cx="96" cy="65" r="2.2" fill="#C5A059"/>
+                            <circle cx="94" cy="52" r="2.2" fill="#C5A059"/>
+                            <circle cx="88" cy="40" r="2.2" fill="#C5A059"/>
+                            <!-- Crescent & Star -->
+                            <path d="M62 24 A11 11 0 1 0 62 42 A8.5 8.5 0 1 1 62 24 Z" fill="#C5A059"/>
+                            <polygon points="69,30 70.6,34 74.8,34 71.4,36.5 72.7,40.5 69,38 65.3,40.5 66.6,36.5 63.2,34 67.4,34" fill="#8B1E24"/>
+                            <!-- Open Book -->
+                            <path d="M36 74 Q48 68 60 76 Q72 68 84 74 L84 56 Q72 50 60 58 Q48 50 36 56 Z" fill="#F8F9FA" stroke="#C5A059" stroke-width="2"/>
+                            <line x1="60" y1="58" x2="60" y2="76" stroke="#0F1E3A" stroke-width="2"/>
+                            <!-- MKD Banner Text -->
+                            <text x="60" y="96" text-anchor="middle" fill="#C5A059" font-family="Cinzel, serif" font-weight="700" font-size="14" letter-spacing="2">MKD</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-white text-base sm:text-lg tracking-wider leading-tight">Milli Kültür Derneği</span>
+                        <span class="text-mkdGold text-xs tracking-[0.2em] uppercase font-medium">Kuruluş • 30.12.2026</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hakkimizda" class="text-sm font-medium text-gray-200 hover:text-mkdGold transition-colors">Hakkımızda</a>
+                    <a href="#ilkelerimiz" class="text-sm font-medium text-gray-200 hover:text-mkdGold transition-colors">İlkelerimiz</a>
+                    <a href="#yonetim" class="text-sm font-medium text-gray-200 hover:text-mkdGold transition-colors">Yönetim</a>
+                    <a href="#eylem-plani" class="text-sm font-medium text-gray-200 hover:text-mkdGold transition-colors">Eylem Planı</a>
+                    <a href="#basvuru" class="px-5 py-2.5 rounded-lg bg-mkdCrimson hover:bg-red-800 text-white text-sm font-semibold border border-mkdGold/40 shadow-md transition-all">Başvuru</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-200 hover:text-mkdGold hover:bg-white/10 focus:outline-none" aria-label="Menüyü Aç">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-mkdNavyDark border-t border-mkdGold/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#hakkimizda" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-200 hover:text-mkdGold hover:bg-white/5 text-sm font-medium">Hakkımızda</a>
+            <a href="#ilkelerimiz" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-200 hover:text-mkdGold hover:bg-white/5 text-sm font-medium">İlkelerimiz</a>
+            <a href="#yonetim" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-200 hover:text-mkdGold hover:bg-white/5 text-sm font-medium">Yönetim</a>
+            <a href="#eylem-plani" class="mobile-link block px-3 py-2.5 rounded-lg text-gray-200 hover:text-mkdGold hover:bg-white/5 text-sm font-medium">Eylem Planı</a>
+            <a href="#basvuru" class="mobile-link block px-3 py-2.5 rounded-lg bg-mkdCrimson text-white text-center text-sm font-semibold mt-2">Topluluğa Katıl</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="relative bg-heritage-pattern text-white py-20 sm:py-28 lg:py-36 overflow-hidden border-b-4 border-mkdGold">
+        <!-- Decorative Corner Lines -->
+        <div class="hidden sm:block absolute top-8 left-8 w-16 h-16 border-t-2 border-l-2 border-mkdGold/40 rounded-tl-lg"></div>
+        <div class="hidden sm:block absolute bottom-8 right-8 w-16 h-16 border-b-2 border-r-2 border-mkdGold/40 rounded-br-lg"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-mkdGold/40 text-mkdGoldLight text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
+                <span>Bilim, Kültür ve Ahlak Temelinde</span>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
+                Geçmişin Mirasıyla,<br>
+                <span class="text-mkdGold">Geleceğin Bilinciyle</span>
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed font-light mb-10">
+                30 Aralık 2026 tarihinde kurulan Milli Kültür Derneği; milli ve manevi değerleri yaşatan, tarih ve kültür bilincine sahip, Mustafa Kemal Atatürk ve Prof. Dr. İlber Ortaylı gibi değerlerin izinden giden gençler yetiştirmeyi amaçlar.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#ilkelerimiz" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-mkdGold hover:bg-mkdGoldLight text-mkdNavy font-semibold text-base shadow-lg transition-all duration-200 flex items-center justify-center gap-2">
+                    <span>İlkelerimizi İncele</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </a>
+                <a href="#basvuru" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-transparent hover:bg-white/10 text-white font-semibold text-base border-2 border-mkdGold/70 transition-all duration-200">
+                    Topluluğa Katıl
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Kuruluş ve Vizyon (About & Core Values) -->
+    <section id="hakkimizda" class="py-16 sm:py-24 bg-mkdIvory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-mkdCrimson font-semibold text-sm tracking-widest uppercase">Kuruluş ve Vizyon</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-mkdNavy mt-2 mb-4">Temeli Disiplin ve Saygıyla Atıldı</h2>
+                <div class="w-24 h-1 bg-mkdGold mx-auto rounded-full mb-6"></div>
+                <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                    <strong class="text-mkdNavy">30 Aralık 2026</strong> tarihinde saat <strong class="text-mkdNavy">11.02</strong>'de imzalanan kuruluş sözleşmemizle yola çıktık. Amacımız; tüketim kültürünün dışında kalarak okuyan, araştıran, düşünen ve ülkesine manevi değer katan nitelikli bir gençlik çevresi oluşturmaktır.
+                </p>
+            </div>
+
+            <!-- 3 Feature Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200/80 hover:border-mkdGold transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-xl bg-mkdNavy/5 text-mkdNavy group-hover:bg-mkdNavy group-hover:text-mkdGold flex items-center justify-center transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-mkdNavy mb-2">7 Temel İlke</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Her üyenin benimsediği, saygıyı, ciddiyeti ve gizliliği güvence altına alan yazılı kuruluş sözleşmesi.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200/80 hover:border-mkdGold transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-xl bg-mkdCrimson/5 text-mkdCrimson group-hover:bg-mkdCrimson group-hover:text-white flex items-center justify-center transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-mkdNavy mb-2">Gönüllülük Esası</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Baskı, zorlama veya tehdit olmadan; tamamen kendi isteğiyle katkı sunmak isteyen bilinçli bireyler.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200/80 hover:border-mkdGold transition-all duration-300 text-center group">
+                    <div class="w-14 h-14 mx-auto mb-5 rounded-xl bg-mkdGold/15 text-mkdGold group-hover:bg-mkdGold group-hover:text-mkdNavy flex items-center justify-center transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-mkdNavy mb-2">Sürekli Gelişim</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Yerinde saymamayı, düzenli okuma ve araştırmayla her hafta bir adım ileri gitmeyi hedefleyen çalışma disiplini.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Kuruluş Sözleşmesi / 7 Temel İlke (Interactive Accordion) -->
+    <section id="ilkelerimiz" class="py-16 sm:py-24 bg-mkdCream border-y border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-mkdCrimson font-semibold text-sm tracking-widest uppercase">Dernek Tüzüğü</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-mkdNavy mt-2 mb-4">Kuruluş Sözleşmesi: 7 Temel İlke</h2>
+                <div class="w-24 h-1 bg-mkdGold mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-600 text-sm sm:text-base">Topluluğumuzun düzenini ve ruhunu koruyan ana maddeleri incelemek için başlıklara tıklayabilirsiniz.</p>
+            </div>
+
+            <div class="space-y-4" id="accordion-container">
+                <!-- Article 1 -->
+                <div class="accordion-item active bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-mkdNavy text-mkdGold font-display font-bold text-sm flex items-center justify-center flex-shrink-0">1</span>
+                            <span class="font-serif font-bold text-mkdNavy text-base sm:text-lg">Milli Değerler ve Vazgeçilmezlik</span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-mkdGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="px-6 pb-5 pt-1 space-y-2 text-slate-600 text-sm sm:text-base border-t border-slate-100 list-disc list-inside">
+                            <li>Milli ve manevi değerlerimiz her daim özenle korunacaktır.</li>
+                            <li>Büyük şahsiyetlere ve manevi değere sahip kişilere hakaret etmek veya insanları bu yönde teşvik etmek kesinlikle yasaktır.</li>
+                            <li>Tarihimize ve kültürümüze yön vermiş manevi değeri yüksek isimleri saygıyla anmak en büyük önceliğimizdir.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-mkdNavy text-mkdGold font-display font-bold text-sm flex items-center justify-center flex-shrink-0">2</span>
+                            <span class="font-serif font-bold text-mkdNavy text-base sm:text-lg">Dini Değerler ve Sahiplik</span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-mkdGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="px-6 pb-5 pt-1 space-y-2 text-slate-600 text-sm sm:text-base border-t border-slate-100 list-disc list-inside">
+                            <li>Dini ve manevi değerleri yansıtan kişilere, eserlere, kitaplara ve kültürel mirasa sahip çıkmak esastır.</li>
+                            <li>Üyeler, yeterli bilgi ve yetkinliğe sahip olmadıkları konularda hüküm vermeyecek ve kesin yorum yapmayacaktır.</li>
+                            <li>Bu değerlerin tamamı korunmak zorundadır; hiçbir şekilde alay veya şaka konusu yapılamaz.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-mkdNavy text-mkdGold font-display font-bold text-sm flex items-center justify-center flex-shrink-0">3</span>
+                            <span class="font-serif font-bold text-mkdNavy text-base sm:text-lg">Gelişim</span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-mkdGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="px-6 pb-5 pt-1 space-y-2 text-slate-600 text-sm sm:text-base border-t border-slate-100 list-disc list-inside">
+                            <li>Üye yerinde saymamalı; kendinde sürekli gelişim göstermeli ve diğer arkadaşlarını da bu yönde teşvik etmelidir.</li>
+                            <li>Hiç kimse özgürlüğünden yoksun kılınmamalı ve gelişime zorlanmamalıdır; kişi kendi iradesiyle ilerlemeli, teşvik ise her zaman yapıcı biçimde sürdürülmelidir.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-mkdNavy text-mkdGold font-display font-bold text-sm flex items-center justify-center flex-shrink-0">4</span>
+                            <span class="font-serif font-bold text-mkdNavy text-base sm:text-lg">Toplantı Düzeni ve Gönüllülük Esası</span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-mkdGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="px-6 pb-5 pt-1 space-y-2 text-slate-600 text-sm sm:text-base border-t border-slate-100 list-disc list-inside">
+                            <li>Belirlenen zamanlarda toplantı ve etkinliklere katılım; sırf bulunmuş olmak için değil, kendine ve topluluğa değer katmak amacıyla sağlanmalıdır.</li>
+                            <li>Hiçbir üye tehdit, baskı veya zorlamayla etkinliklere dahil edilemez; katılım tamamen gönüllülük esasına dayanır.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Article 5 -->
+                <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-mkdNavy text-mkdGold font-display font-bold text-sm flex items-center justify-center flex-shrink-0">5</span>
+                            <span class="font-serif font-bold text-mkdNavy text-base sm:text-lg">Dernek Kural Kapsamı ve Üye İlişkisi</span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-mkdGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="px-6 pb-5 pt-1 space-y-2 text-slate-600 text-sm sm:text-base border-t border-slate-100 list-disc list-inside">
+                            <li>Üye katıldıktan sonra gelişim göstermez veya yalnızca troll/makara amacıyla bulunursa, Dernek Kurulu üyeyi çıkarma hakkını saklı tutar.</li>
+                            <li>Üyeler arasında kavga, tartışma ve topluluğun huzurunu bozacak her türlü mantık dışı davranış yasaktır; gerektiğinde disiplin işlemi uygulanır.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Article 6 -->
+                <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-mkdNavy text-mkdGold font-display font-bold text-sm flex items-center justify-center flex-shrink-0">6</span>
+                            <span class="font-serif font-bold text-mkdNavy text-base sm:text-lg">Gizlilik ve KUKK</span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-mkdGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="px-6 pb-5 pt-1 space-y-2 text-slate-600 text-sm sm:text-base border-t border-slate-100 list-disc list-inside">
+                            <li>Dernek kurulurken yazılan tüm kurallar ve resmi belgeler Kurul Başkanı tarafından saklı tutulur; üçüncü taraflarla paylaşılamaz.</li>
+                            <li>Topluluk içinde yapılan etkinlikler ve özel görüşmeler gizlilik kapsamındadır.</li>
+                            <li>Gerekli görüldüğü takdirde veriler yalnızca Dernek Kurulu Koordinatörü, Başkan Yardımcısı ve Kurul Vekili ile paylaşılabilir.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Article 7 -->
+                <div class="accordion-item bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-mkdNavy text-mkdGold font-display font-bold text-sm flex items-center justify-center flex-shrink-0">7</span>
+                            <span class="font-serif font-bold text-mkdNavy text-base sm:text-lg">Son ve İtiraz Hakkı</span>
+                        </div>
+                        <svg class="accordion-icon w-5 h-5 text-mkdGold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <ul class="px-6 pb-5 pt-1 space-y-2 text-slate-600 text-sm sm:text-base border-t border-slate-100 list-disc list-inside">
+                            <li>Sözleşmeyi imzalayan her üye, yukarıdaki tüm kuralları ve KUKK gizlilik hükümlerini kabul etmiş sayılır.</li>
+                            <li>İtiraz hakkı yalnızca sözleşmede yer almayan veya sonradan doğan koşullar için, katılım tarihinden itibaren <strong>14 gün içinde</strong> kurula bildirilerek kullanılabilir.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Yönetim Kurulu (Leadership Cards) -->
+    <section id="yonetim" class="py-16 sm:py-24 bg-mkdIvory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-mkdCrimson font-semibold text-sm tracking-widest uppercase">Kurucu Kadro</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-mkdNavy mt-2 mb-4">Yönetim Kurulu</h2>
+                <div class="w-24 h-1 bg-mkdGold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Kurul Başkanı -->
+                <div class="bg-white rounded-2xl p-8 text-center shadow-md border-t-4 border-mkdNavy hover:shadow-xl transition-shadow">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-gradient-to-br from-mkdNavy to-mkdNavyDark border-4 border-mkdGold flex items-center justify-center shadow-lg">
+                        <span class="font-display text-2xl font-bold text-mkdGold tracking-wider">KB</span>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-mkdNavy/10 text-mkdNavy text-xs font-semibold tracking-wider uppercase mb-2">Kurucu & Lider</span>
+                    <h3 class="font-serif text-2xl font-bold text-mkdNavy mb-3">Kurul Başkanı</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Derneğin vizyonunu belirler, kuruluş belgelerinin ve KUKK gizliliğinin korunmasını sağlar, genel kurul kararlarına öncülük eder.
+                    </p>
+                </div>
+
+                <!-- Başkan Yardımcısı -->
+                <div class="bg-white rounded-2xl p-8 text-center shadow-md border-t-4 border-mkdCrimson hover:shadow-xl transition-shadow">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-gradient-to-br from-mkdCrimson to-red-950 border-4 border-mkdGold flex items-center justify-center shadow-lg">
+                        <span class="font-display text-2xl font-bold text-mkdGold tracking-wider">BY</span>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-mkdCrimson/10 text-mkdCrimson text-xs font-semibold tracking-wider uppercase mb-2">Yönetim & Strateji</span>
+                    <h3 class="font-serif text-2xl font-bold text-mkdNavy mb-3">Başkan Yardımcısı</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        İç disiplin ve gelişim süreçlerini takip eder, stratejik hedeflerin planlanmasında ve toplantı yönetişiminde aktif rol alır.
+                    </p>
+                </div>
+
+                <!-- Kurul Koordinatörü -->
+                <div class="bg-white rounded-2xl p-8 text-center shadow-md border-t-4 border-mkdGold hover:shadow-xl transition-shadow">
+                    <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-gradient-to-br from-amber-700 to-mkdGold border-4 border-mkdNavy flex items-center justify-center shadow-lg">
+                        <span class="font-display text-2xl font-bold text-white tracking-wider">KK</span>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-mkdGold/20 text-amber-900 text-xs font-semibold tracking-wider uppercase mb-2">Organizasyon & İletişim</span>
+                    <h3 class="font-serif text-2xl font-bold text-mkdNavy mb-3">Kurul Koordinatörü</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Yeni adayların ön başvurularını ve mülakat süreçlerini koordine eder; haftalık etkinlik takviminin düzenli işlemesini sağlar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Eylem Planı & Etkinlik Takvimi -->
+    <section id="eylem-plani" class="py-16 sm:py-24 bg-mkdNavy text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-mkdGold font-semibold text-sm tracking-widest uppercase">Sözden Eyleme</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Eylem Planı & Etkinlikler</h2>
+                <div class="w-24 h-1 bg-mkdGold mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-300 text-sm sm:text-base">Büyük hedeflere küçük ama düzenli adımlarla ulaşıyoruz. İşte haftalık ve aylık rutinimiz:</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Activity 1 -->
+                <div class="bg-white/5 border border-mkdGold/30 rounded-2xl p-7 hover:bg-white/10 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-md bg-mkdGold/20 text-mkdGold text-xs font-semibold uppercase tracking-wider">Haftalık</span>
+                        <svg class="w-6 h-6 text-mkdGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Tarih & Kültür Okumaları</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Seçilen makale ve tarih bölümlerinin okunup, üzerine objektif ve kaynaklı değerlendirmelerin yapıldığı düzenli oturumlar.
+                    </p>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="bg-white/5 border border-mkdGold/30 rounded-2xl p-7 hover:bg-white/10 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-md bg-mkdCrimson text-white text-xs font-semibold uppercase tracking-wider">Haftalık</span>
+                        <svg class="w-6 h-6 text-mkdGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">15 Dakika Sunumları</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Her hafta bir üyenin kendi araştırdığı bir şahsiyet, olay veya kavramı ekibe özetleyerek hitabetini geliştirdiği mini seminerler.
+                    </p>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="bg-white/5 border border-mkdGold/30 rounded-2xl p-7 hover:bg-white/10 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-md bg-white/15 text-gray-200 text-xs font-semibold uppercase tracking-wider">Aylık</span>
+                        <svg class="w-6 h-6 text-mkdGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white mb-2">Kitap Kritik Geceleri</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Ay boyunca okunan temel eserin (İlber Ortaylı, Nutuk veya Türk klasikleri) masaya yatırıldığı derinlemesine sohbet geceleri.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Seçici Üyelik & Ön Başvuru Formu -->
+    <section id="basvuru" class="py-16 sm:py-24 bg-mkdIvory">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-mkdNavy px-6 sm:px-10 py-8 text-center border-b-4 border-mkdGold">
+                    <span class="text-mkdGold text-xs font-semibold tracking-[0.2em] uppercase">Seçici Katılım</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mt-2">Ön Başvuru & Tanışma Talebi</h2>
+                    <p class="text-gray-300 text-sm mt-2 max-w-xl mx-auto">
+                        MKD kalite ve ciddiyet odaklıdır. Topluluğumuza açık kayıtla değil; referans ve kısa bir tanışma sohbeti ile üye kabul edilir.
+                    </p>
+                </div>
+
+                <form id="application-form" action="https://formspree.io/f/xyejvyvl" method="POST" class="p-6 sm:p-10 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fullname" class="block text-sm font-semibold text-mkdNavy mb-1.5">Ad Soyad / Rumuz *</label>
+                            <input type="text" id="fullname" name="ad_soyad" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mkdGold focus:ring-2 focus:ring-mkdGold/20 outline-none text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="age" class="block text-sm font-semibold text-mkdNavy mb-1.5">Yaş / Sınıf *</label>
+                            <input type="text" id="age" name="yas_sinif" required placeholder="Örn: 15 / 9. Sınıf" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mkdGold focus:ring-2 focus:ring-mkdGold/20 outline-none text-sm transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-mkdNavy mb-2">İlgi Alanların</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <label class="flex items-center space-x-2 p-2.5 rounded-lg border border-slate-200 hover:border-mkdGold cursor-pointer text-sm">
+                                <input type="checkbox" name="ilgi_alanlari" value="Tarih" class="accent-mkdNavy w-4 h-4 rounded">
+                                <span>Tarih</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-lg border border-slate-200 hover:border-mkdGold cursor-pointer text-sm">
+                                <input type="checkbox" name="ilgi_alanlari" value="Edebiyat" class="accent-mkdNavy w-4 h-4 rounded">
+                                <span>Edebiyat</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-lg border border-slate-200 hover:border-mkdGold cursor-pointer text-sm">
+                                <input type="checkbox" name="ilgi_alanlari" value="Gelişim" class="accent-mkdNavy w-4 h-4 rounded">
+                                <span>Gelişim</span>
+                            </label>
+                            <label class="flex items-center space-x-2 p-2.5 rounded-lg border border-slate-200 hover:border-mkdGold cursor-pointer text-sm">
+                                <input type="checkbox" name="ilgi_alanlari" value="Kültür" class="accent-mkdNavy w-4 h-4 rounded">
+                                <span>Kültür</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="reason" class="block text-sm font-semibold text-mkdNavy mb-1.5">Neden Katılmak İstiyorsun? *</label>
+                        <textarea id="reason" name="neden" rows="3" required placeholder="Kendinden, hedeflerinden ve MKD'ye ne katabileceğinden kısaca bahset..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mkdGold focus:ring-2 focus:ring-mkdGold/20 outline-none text-sm transition-all resize-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="reference" class="block text-sm font-semibold text-mkdNavy mb-1.5">Referans (Varsa)</label>
+                        <input type="text" id="reference" name="referans" placeholder="Seni davet eden kurul üyesi veya arkadaşın" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-mkdGold focus:ring-2 focus:ring-mkdGold/20 outline-none text-sm transition-all">
+                    </div>
+
+                    <p id="form-error" class="hidden text-sm text-red-600 font-medium text-center"></p>
+
+                    <button type="submit" id="submit-btn" class="w-full py-3.5 rounded-xl bg-mkdCrimson hover:bg-red-800 text-white font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                        <span id="submit-btn-text">Ön Başvuruyu Gönder</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </form>
+
+                <!-- Confirmation Message Box (Hidden by default) -->
+                <div id="confirmation-box" class="hidden p-8 sm:p-10 text-center bg-slate-50 border-t border-slate-200">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 text-green-700 flex items-center justify-center">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-mkdNavy mb-2">Başvurunuz Alındı</h3>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-6">
+                        Ön başvurunuz Kurul Koordinatörlüğü tarafından değerlendirilmek üzere kaydedilmiştir. Uygun görülen adaylarla tanışma toplantısı için iletişime geçilecektir.
+                    </p>
+                    <button id="reset-form-btn" class="px-6 py-2.5 rounded-lg border border-mkdNavy text-mkdNavy hover:bg-mkdNavy hover:text-white text-sm font-medium transition-colors">
+                        Yeni Form Aç
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="bg-mkdNavyDark text-gray-300 border-t-4 border-mkdGold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <circle cx="60" cy="60" r="56" fill="#0F1E3A" stroke="#C5A059" stroke-width="4"/>
+                            <path d="M62 24 A11 11 0 1 0 62 42 A8.5 8.5 0 1 1 62 24 Z" fill="#C5A059"/>
+                            <path d="M36 74 Q48 68 60 76 Q72 68 84 74 L84 56 Q72 50 60 58 Q48 50 36 56 Z" fill="#F8F9FA" stroke="#C5A059" stroke-width="2"/>
+                            <text x="60" y="98" text-anchor="middle" fill="#C5A059" font-family="Cinzel, serif" font-weight="700" font-size="14">MKD</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-white tracking-wider">Milli Kültür Derneği (MKD)</p>
+                        <p class="text-xs text-mkdGold">Kuruluş: 30/12/2026 • Saat: 11.02</p>
+                    </div>
+                </div>
+
+                <p class="text-sm text-gray-400 italic text-center md:text-right">
+                    "Bilim, kültür ve ahlak temelinde bir gençlik inisiyatifi."
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Accordion Toggle for 7 Principles
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const currentItem = header.parentElement;
+                const isActive = currentItem.classList.contains('active');
+
+                // Close all items
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    currentItem.classList.add('active');
+                }
+            });
+        });
+
+        // Application Form with Formspree AJAX
+        const form = document.getElementById('application-form');
+        const confirmationBox = document.getElementById('confirmation-box');
+        const resetBtn = document.getElementById('reset-form-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitBtnText = document.getElementById('submit-btn-text');
+        const formError = document.getElementById('form-error');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+            formError.textContent = '';
+            submitBtn.disabled = true;
+            submitBtnText.textContent = 'Gönderiliyor...';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    form.classList.add('hidden');
+                    confirmationBox.classList.remove('hidden');
+                } else {
+                    const data = await response.json();
+                    formError.textContent = data.errors
+                        ? data.errors.map(err => err.message).join(', ')
+                        : 'Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin.';
+                    formError.classList.remove('hidden');
+                }
+            } catch (error) {
+                formError.textContent = 'Bağlantı hatası oluştu. İnternetinizi kontrol edip tekrar deneyin.';
+                formError.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = 'Ön Başvuruyu Gönder';
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            formError.classList.add('hidden');
+            confirmationBox.classList.add('hidden');
+            form.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
